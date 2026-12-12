@@ -76,9 +76,14 @@ typedef NS_ENUM(NSUInteger, LauncherProfilesTableSection) {
             }]
     ]];
     self.createButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd menu:createMenu];
-    if(@available(iOS 19.0, *)) {
+    // UIBarButtonItem.share(s)Background exists only in the iOS 26 SDK and
+    // later. Guard on the compile-time SDK so the file still builds with
+    // Xcode 16.x / iPhoneOS 18.x, where the property is not declared at all.
+#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 260000
+    if(@available(iOS 26.0, *)) {
         self.createButtonItem.sharesBackground = NO;
     }
+#endif
 
     self.tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStyleInsetGrouped];
     self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
