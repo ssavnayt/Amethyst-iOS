@@ -12,6 +12,10 @@ on:
         description: Build with RELEASE=1 instead of Debug
         type: boolean
         default: false
+      xcode:
+        description: Xcode bundle to use (e.g. Xcode_26.3.app); empty = newest installed
+        type: string
+        default: ''
   push:
     branches:
       - pojav-air-edition
@@ -21,6 +25,10 @@ on:
         description: Build with RELEASE=1 instead of Debug
         type: boolean
         default: false
+      xcode:
+        description: Xcode bundle to use; empty = newest installed
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -47,7 +55,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          xcode_app="$(ls -d /Applications/Xcode*.app 2>/dev/null | sort | tail -n 1 || true)"
+          # The macos-15-arm64 image ships several Xcodes; the default symlink is
+          # 16.4 (iPhoneOS 18.5 SDK) while upstream Amethyst uses APIs that only
+          # exist in the iOS 26 SDK (e.g. UIBarButtonItem.sharesBackground).
+          # Prefer an explicit input, otherwise the newest installed version.
+          wanted='${{ inputs.xcode }}'
+          if [ -n "$wanted" ]; then
+            xcode_app="/Applications/$wanted"
+            [ -d "$xcode_app" ] || { echo "::error::Requested Xcode not found: $xcode_app"; exit 1; }
+          else
+            xcode_app="$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          fi
           if [ -z "$xcode_app" ]; then
             echo "::error::No Xcode installation found under /Applications"
             exit 1
