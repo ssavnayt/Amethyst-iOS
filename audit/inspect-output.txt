@@ -1,0 +1,99 @@
+== git ==
+pojav-air-edition
+commit: f98c413 [controls] Add updated control scheme by rkxspace
+origin	https://github.com/AngelAuraMC/Amethyst-iOS.git (fetch)
+origin	https://github.com/AngelAuraMC/Amethyst-iOS.git (push)
+
+== host / toolchain ==
+Linux 7.1.10-200.fc44.x86_64 x86_64
+cmake      /usr/bin/cmake
+ninja      /usr/bin/ninja
+make       /usr/bin/make
+gcc        /usr/bin/gcc
+clang      MISSING
+java       /usr/bin/java
+javac      /usr/bin/javac
+ldid       MISSING
+vtool      MISSING
+xcrun      MISSING
+zip        /usr/bin/zip
+unzip      /usr/bin/unzip
+python3    /usr/bin/python3
+
+== submodules ==
+ d9f589cc2c1fe9d55eb5eea00558010afea7a41e Natives/external/AFNetworking (heads/master)
+ 4eddc68b5f92247f8afc0f6114d1b92b338749f4 Natives/external/DBNumberedSlider (heads/master)
+ f0fb4d32794a130f4021342605a751ef2d0f84d8 Natives/external/MobileGlues (f0fb4d3)
+ ab23646149fd8594545668754a1b7ded56a1b9af Natives/external/fishhook (heads/jev/main)
+
+== Xcode project ==
+PBXNativeTarget count: 0
+shared schemes count: 0
+
+== build entry points ==
+232:all: clean native java jre assets payload package dsym
+234:help:
+252:check:
+259:native: dep_mg
+281:java:
+286:jre: native
+308:dep_mg:
+327:assets:
+342:payload: native dep_mg java jre assets
+374:deploy:
+401:package: payload
+415:dsym: payload
+422:codesign:
+429:clean:
+438:.PHONY: all clean check native java jre package dsym deploy help
+
+== deployment target / bundle ==
+138:		vtool -arch arm64 -set-build-version $(1) 14.0 16.0 -replace -output $(2) $(2); \
+141:		vtool -arch arm64 -set-build-version $(1) 1.0 1.0 -replace -output $(2) $(2); \
+269:		-DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 \
+318:		-DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 \
+334:			--minimum-deployment-target 14.0 \
+76:	<key>CFBundleIdentifier</key>
+124:	<key>MinimumOSVersion</key>
+176:	<key>UIRequiredDeviceCapabilities</key>
+
+== bundled graphics libraries ==
+libfreetype.dylib
+libgl4es_114.dylib
+libglapi.0.dylib
+liblwjgl.dylib
+liblwjgl_nanovg.dylib
+liblwjgl_opengl.dylib
+liblwjgl_stb.dylib
+liblwjgl_tinyfd.dylib
+liblwjgl_vma.dylib
+libMoltenVK.dylib
+libopenal.dylib
+libOSMesa.8.dylib
+libshaderc.dylib
+libvirgl_test_server.dylib
+
+== renderer backends declared in source ==
+37:#define RENDERER_NAME_GL4ES "libgl4es_114.dylib"
+38:#define RENDERER_NAME_MTL_ANGLE "libtinygl4angle.dylib"
+39:#define RENDERER_NAME_MOBILEGLUES "libmobileglues.dylib"
+40:#define RENDERER_NAME_VK_ZINK "libOSMesa.8.dylib"
+
+== JRE references ==
+64:BOOTJDK     ?= /usr/lib/jvm/java-8-openjdk/bin
+108:AME_JRE8_DIR        ?= $(SOURCEDIR)/depends/java-8-openjdk
+109:AME_JRE17_DIR       ?= $(SOURCEDIR)/depends/java-17-openjdk
+110:AME_JRE21_DIR       ?= $(SOURCEDIR)/depends/java-21-openjdk
+111:AME_JRE25_DIR       ?= $(SOURCEDIR)/depends/java-25-openjdk
+290:	$(call METHOD_JAVA_UNPACK,8,'https://assets.angelauramc.dev/openjdk/ios-arm64/jre8-ios-aarch64.zip'); \
+291:	$(call METHOD_JAVA_UNPACK,17,'https://assets.angelauramc.dev/openjdk/ios-arm64/jre17-ios-aarch64.zip'); \
+292:	$(call METHOD_JAVA_UNPACK,21,'https://assets.angelauramc.dev/openjdk/ios-arm64/jre21-ios-aarch64.zip'); \
+293:	$(call METHOD_JAVA_UNPACK,25,'https://assets.angelauramc.dev/openjdk/ios-arm64/jre25-ios-aarch64.zip'); \
+302:	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-8-openjdk/lib; \
+303:	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-17-openjdk/lib;
+304:	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-21-openjdk/lib;
+305:	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-25-openjdk/lib
+
+== known blockers on non-macOS hosts ==
+The Makefile requires an iOS SDK, ldid, vtool, codesign and xcrun actool.
+A Linux host can audit sources and run host-side checks, but cannot produce a valid IPA.

@@ -1,0 +1,157 @@
+{
+  "retrieved_utc": "2026-12-12T14:00:59.808651+00:00",
+  "manifest_url": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+  "manifest_latest": {
+    "release": "26.4",
+    "snapshot": "26.4.1-rc-1"
+  },
+  "manifest_version_count": 932,
+  "runtime_status": "not_tested_on_device",
+  "versions": {
+    "1.16.5": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/fba9f7833e858a1257d810d21a3a9e3c967f9077/1.16.5.json",
+      "version_json_sha1": "fba9f7833e858a1257d810d21a3a9e3c967f9077",
+      "type": "release",
+      "java_major": 8,
+      "minimum_launcher_version": 21,
+      "assets": "1.16",
+      "asset_index_sha1": "f3c4aa96e12951cd2781b3e1c0e8ab82bf719cf2",
+      "lwjgl_versions": [
+        "3.2.1",
+        "3.2.2"
+      ]
+    },
+    "1.18.2": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/1a561f13f2d007d968f01636e726bbb5aabbf01f/1.18.2.json",
+      "version_json_sha1": "1a561f13f2d007d968f01636e726bbb5aabbf01f",
+      "type": "release",
+      "java_major": 17,
+      "minimum_launcher_version": 21,
+      "assets": "1.18",
+      "asset_index_sha1": "d31a2e85ae149dd1b1a7070b22cb8887892fda6c",
+      "lwjgl_versions": [
+        "3.2.1",
+        "3.2.2"
+      ]
+    },
+    "1.19.4": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/d6fef583984b840e77e4fae13db842a9a650b10d/1.19.4.json",
+      "version_json_sha1": "d6fef583984b840e77e4fae13db842a9a650b10d",
+      "type": "release",
+      "java_major": 17,
+      "minimum_launcher_version": 21,
+      "assets": "3",
+      "asset_index_sha1": "585108d270ed8b16d5baa377aa11e7dd25f12390",
+      "lwjgl_versions": [
+        "3.3.1"
+      ]
+    },
+    "1.20.1": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/da2429a8f122eb71e48cf7f70a996536fba55088/1.20.1.json",
+      "version_json_sha1": "da2429a8f122eb71e48cf7f70a996536fba55088",
+      "type": "release",
+      "java_major": 17,
+      "minimum_launcher_version": 21,
+      "assets": "5",
+      "asset_index_sha1": "2becc3593e315ccce95cded204d1527bdd2d1a8e",
+      "lwjgl_versions": [
+        "3.3.1"
+      ]
+    },
+    "1.20.4": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/2a73e00c6b7ac239784f0c5c4a2450e5b47f916c/1.20.4.json",
+      "version_json_sha1": "2a73e00c6b7ac239784f0c5c4a2450e5b47f916c",
+      "type": "release",
+      "java_major": 17,
+      "minimum_launcher_version": 21,
+      "assets": "12",
+      "asset_index_sha1": "952468fc2fccc32e8ebca6a09f89e10cb12c7536",
+      "lwjgl_versions": [
+        "3.3.2"
+      ]
+    },
+    "1.21": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/54a701286f1497d9781f97095f3b5ad0bf027c4d/1.21.json",
+      "version_json_sha1": "54a701286f1497d9781f97095f3b5ad0bf027c4d",
+      "type": "release",
+      "java_major": 21,
+      "minimum_launcher_version": 21,
+      "assets": "17",
+      "asset_index_sha1": "8d51ecfd7ea11496c9b5a878e25f9d8ea111a518",
+      "lwjgl_versions": [
+        "3.3.3"
+      ]
+    },
+    "1.21.1": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/c3450e3aea95635510c29b470bb2b720023876e5/1.21.1.json",
+      "version_json_sha1": "c3450e3aea95635510c29b470bb2b720023876e5",
+      "type": "release",
+      "java_major": 21,
+      "minimum_launcher_version": 21,
+      "assets": "17",
+      "asset_index_sha1": "8d51ecfd7ea11496c9b5a878e25f9d8ea111a518",
+      "lwjgl_versions": [
+        "3.3.3"
+      ]
+    },
+    "1.21.4": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/f667453e874c99bf190dc5c4233def1e66cc1aa0/1.21.4.json",
+      "version_json_sha1": "f667453e874c99bf190dc5c4233def1e66cc1aa0",
+      "type": "release",
+      "java_major": 21,
+      "minimum_launcher_version": 21,
+      "assets": "19",
+      "asset_index_sha1": "455564c5d607169287a4a8a98e1c197f1229b075",
+      "lwjgl_versions": [
+        "3.3.3"
+      ]
+    },
+    "1.21.5": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/8d3aa4869773883e9fc2e486cf2547194cff444c/1.21.5.json",
+      "version_json_sha1": "8d3aa4869773883e9fc2e486cf2547194cff444c",
+      "type": "release",
+      "java_major": 21,
+      "minimum_launcher_version": 21,
+      "assets": "24",
+      "asset_index_sha1": "a424b744377b969449a8c08fd39f944af8715b4a",
+      "lwjgl_versions": [
+        "3.3.3"
+      ]
+    },
+    "1.21.8": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/87eec4007b40f5ce0bd07dc225efe6105655182c/1.21.8.json",
+      "version_json_sha1": "87eec4007b40f5ce0bd07dc225efe6105655182c",
+      "type": "release",
+      "java_major": 21,
+      "minimum_launcher_version": 21,
+      "assets": "26",
+      "asset_index_sha1": "b6ff713092d7a6835d7957062b9a96dbc206f0bb",
+      "lwjgl_versions": [
+        "3.3.3"
+      ]
+    },
+    "1.21.11": {
+      "status": "metadata_ok",
+      "version_json_url": "https://piston-meta.mojang.com/v1/packages/0cf08675e8ca56593f47d784776cb6cd39d1fde6/1.21.11.json",
+      "version_json_sha1": "0cf08675e8ca56593f47d784776cb6cd39d1fde6",
+      "type": "release",
+      "java_major": 21,
+      "minimum_launcher_version": 21,
+      "assets": "29",
+      "asset_index_sha1": "0252c0572cc622b67460c219beb9d4ff5045ac24",
+      "lwjgl_versions": [
+        "3.3.3"
+      ]
+    }
+  }
+}
