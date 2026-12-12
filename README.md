@@ -1,4 +1,20 @@
-# Angel Aura Amethyst (iOS)
+# Pojav Air Edition (based on Angel Aura Amethyst for iOS)
+
+> **Status (12.12.2026):** audit phase only. No IPA has been built or tested on
+> a physical iPad Air 2 in this branch. Version metadata is checked against
+> official Mojang manifests; runtime compatibility, FPS and mod support are
+> **not claimed**. See [docs/AUDIT.md](docs/AUDIT.md) and
+> [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+>
+> Linux host setup: [docs/BUILD_FEDORA.md](docs/BUILD_FEDORA.md).
+> iOS build and signing: [docs/BUILD_IOS.md](docs/BUILD_IOS.md).
+> Installation caveats: [docs/INSTALL_IPA.md](docs/INSTALL_IPA.md).
+>
+> This fork is GPL-3.0, like upstream Amethyst. All original notices are kept.
+
+## Upstream project information
+
+### Angel Aura Amethyst (iOS)
 [![Development build](https://github.com/AngelAuraMC/Amethyst-iOS/actions/workflows/development.yml/badge.svg?branch=main)](https://github.com/AngelAuraMC/Amethyst-iOS/actions/workflows/development.yml)
 [![Crowdin](https://badges.crowdin.net/angelauramc/localized.svg)](https://crowdin.com/project/angelauramc)
 [![Discord](https://img.shields.io/discord/724163890803638273.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/5ptqkyZxEy)
