@@ -41,6 +41,25 @@ jobs:
             exit 1
           fi
 
+      # A .dSYM is a directory, and action-gh-release only uploads files:
+      # listing '*.dSYM' used to fail with "Pattern does not match any files".
+      - name: Package dSYM bundle as a zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          found=0
+          while IFS= read -r dsym; do
+            [ -d "$dsym" ] || continue
+            found=1
+            name="$(basename "$dsym")"
+            (cd "$(dirname "$dsym")" && zip -qry "$GITHUB_WORKSPACE/release-assets/${name}.zip" "$name")
+          done < <(find release-artifacts -type d -name '*.dSYM')
+          if [ "$found" -eq 0 ]; then
+            echo "::warning::No .dSYM bundle found in the build artifacts"
+          fi
+          ls -l release-assets
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -65,7 +84,7 @@ jobs:
             - Known limitations: `docs/KNOWN_LIMITATIONS.md`.
           files: |
             release-artifacts/**/*.ipa
-            release-artifacts/**/*.dSYM
+            release-assets/*.dSYM.zip
             release-artifacts/**/java_runtimes.zip
             release-artifacts/**/SHA256SUMS
             release-artifacts/**/build-metadata.json
