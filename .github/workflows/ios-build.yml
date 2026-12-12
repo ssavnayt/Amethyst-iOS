@@ -61,11 +61,15 @@ jobs:
           set -euo pipefail
           brew install make ldid
 
+      # Temurin 8 has no macOS arm64 build, so the macos-15-arm64 runner cannot
+      # use it (it failed with "Could not find satisfied version for SemVer '8'").
+      # Zulu publishes a JDK 8 build for macOS aarch64.
       - name: Set up JDK 8 (host bootstrap compiler)
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: '8'
+          architecture: aarch64
 
       - name: Verify SDK and required tools
         shell: bash
