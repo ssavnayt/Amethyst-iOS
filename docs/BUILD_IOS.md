@@ -26,16 +26,27 @@ gmake -j$(sysctl -n hw.ncpu) dsym package PLATFORM=2
 - checkout с `submodules: recursive`;
 - явный выбор Xcode из `/Applications/Xcode*.app` через `DEVELOPER_DIR`,
   печать `xcodebuild -version`, проверка `iPhoneOS.sdk >= 14.0`;
-- `brew install make ldid`, `actions/setup-java@v4` (Temurin 8) для boot JDK;
+- `brew install make ldid`, `actions/setup-java@v4` (**Zulu 8**) для boot JDK;
+  Temurin не публикует JDK 8 под macOS arm64, поэтому первый запуск на
+  `macos-15-arm64` падал на этом шаге (`Could not find satisfied version
+  for SemVer '8'`);
 - `BOOTJDK="$JAVA_HOME/bin"` передаётся явно;
 - сборка, `SHA256SUMS`, `build-metadata.json`, загрузка артефактов.
 
 `.github/workflows/release.yml` срабатывает на тег `v*`, переиспользует сборку
 и отказывается публиковать Release, если IPA не найден.
 
-**Статус:** workflow'ы проверены локально парсингом YAML, но **не запускались**
-в GitHub Actions (нет доступа к репозиторию/токену). Успешная сборка не
-заявляется.
+**Статус:** workflow **проверен реальным запуском** в fork
+`ssavnayt/Amethyst-iOS`. Успешный прогон —
+[run 48987554694](https://github.com/ssavnayt/Amethyst-iOS/actions/runs/48987554694)
+на commit `7a758a4`: Xcode 26.3 (17C529), iPhoneOS SDK 26.2,
+`Mach-O 64-bit arm64`, unsigned IPA 191 967 043 B.
+
+Полный журнал попыток, причины падений и локальная проверка артефакта:
+[`docs/CI_RUNS.md`](CI_RUNS.md).
+
+Установка на устройство, JIT, запуск игры и замеры FPS по-прежнему
+**не выполнялись** — нет физического iPad Air 2.
 
 ## Локальная сборка на macOS (если он появится)
 
