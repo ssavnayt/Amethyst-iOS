@@ -1,9 +1,13 @@
 # Pojav Air Edition (based on Angel Aura Amethyst for iOS)
 
-> **Status (12.12.2026):** audit phase only. No IPA has been built or tested on
-> a physical iPad Air 2 in this branch. Version metadata is checked against
-> official Mojang manifests; runtime compatibility, FPS and mod support are
-> **not claimed**. See [docs/AUDIT.md](docs/AUDIT.md) and
+> **Status (12.12.2026):** the iOS build pipeline works: an unsigned arm64 IPA
+> is produced by GitHub Actions and published as a pre-release
+> ([`v0.1.0-air`](https://github.com/ssavnayt/Amethyst-iOS/releases/tag/v0.1.0-air),
+> run `48989789066`, Xcode 26.3). It has **not** been installed, launched or
+> measured on a physical iPad Air 2, so runtime compatibility, FPS and mod
+> support are **not claimed**. Version metadata is checked against official
+> Mojang manifests. See [docs/CI_RUNS.md](docs/CI_RUNS.md),
+> [docs/AUDIT.md](docs/AUDIT.md) and
 > [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 >
 > Linux host setup: [docs/BUILD_FEDORA.md](docs/BUILD_FEDORA.md).

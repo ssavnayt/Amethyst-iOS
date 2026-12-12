@@ -14,6 +14,8 @@
 | [48986825751](https://github.com/ssavnayt/Amethyst-iOS/actions/runs/48986825751) | `293322a` | `main` | cancelled | ручной дубль на заведомо падающем коде |
 | [48987063561](https://github.com/ssavnayt/Amethyst-iOS/actions/runs/48987063561) | `4dbb751` | `pojav-air-edition` | failure | Xcode 16.4 / SDK 18.5: нет `UIBarButtonItem.sharesBackground` |
 | **[48987554694](https://github.com/ssavnayt/Amethyst-iOS/actions/runs/48987554694)** | **`7a758a4`** | **`pojav-air-edition`** | **success** | — |
+| [48989254636](https://github.com/ssavnayt/Amethyst-iOS/actions/runs/48989254636) | `c836046` | tag `v0.1.0-air` | failure | build ok, publish упал: `Pattern 'release-artifacts/**/*.dSYM' does not match any files` (dSYM — каталог) |
+| **[48989789066](https://github.com/ssavnayt/Amethyst-iOS/actions/runs/48989789066)** | **`0a8f5b2`** | **tag `v0.1.0-air`** | **success** | Release опубликован (pre-release) |
 
 Исправления, которые потребовались:
 
@@ -24,6 +26,8 @@
    `#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 260000`.
 4. `7a758a4` — выбор новейшего установленного Xcode (`sort -V`) и input
    `xcode` для фиксации версии; по умолчанию берётся `Xcode_26.3.app`.
+5. `0a8f5b2` — dSYM (каталог) упаковывается в `*.dSYM.zip`, потому что
+   `softprops/action-gh-release` загружает только файлы.
 
 ## Успешный запуск `48987554694`
 
@@ -66,11 +70,40 @@ sha256  3e58737cd0499301dae35d3ad2662d0440ba6eced44676f0a34401335f8132ef
 
 Размер распакованного `.app`: ≈523 МБ.
 
+## Release `v0.1.0-air`
+
+Опубликован как **pre-release** (unsigned, без проверки на устройстве):
+
+<https://github.com/ssavnayt/Amethyst-iOS/releases/tag/v0.1.0-air>
+
+- Run: [48989789066](https://github.com/ssavnayt/Amethyst-iOS/actions/runs/48989789066)
+  (`build` + `publish` — success), commit `0a8f5b2`, тег `v0.1.0-air`.
+- Конфигурация: `RELEASE=1` (Release), `PLATFORM=2`, Xcode 26.3, SDK 26.2.
+
+| Asset | Размер |
+| --- | --- |
+| `org.angelauramc.amethyst-1.0-ios.ipa` | 191 800 282 B |
+| `java_runtimes.zip` | 158 083 304 B |
+| `AngelAuraAmethyst.dSYM.zip` | 51 059 B |
+| `SHA256SUMS` | 191 B |
+| `build-metadata.json` | 934 B |
+| `KNOWN_LIMITATIONS.md` | 3 868 B |
+
+IPA из Release скачан и проверен локально:
+
+```
+sha256  ebe1fb85204ede79fd7499129033f2abb0cf7aef007dccde9aac8c19d436b620
+```
+
+Хеш совпадает с `SHA256SUMS` и `build-metadata.json`; внутри — `Mach-O
+64-bit arm64`, 584 записи, JRE 8/17/21/25, `libmobileglues.dylib`,
+`_CodeSignature/CodeResources` (ad-hoc `ldid`).
+
 ## Что этим запуском НЕ доказано
 
 - Приложение не устанавливалось и не запускалось на iPad Air 2 (iPadOS 15).
 - JIT, запуск JVM, вход в игру, рендеринг через GL4ES/MobileGlues/Zink
   не проверялись — для всего этого нужен физический девайс.
 - FPS, потребление памяти и совместимость с модами не измерялись.
-- Это Debug-сборка (`RELEASE=0`); release-вариант появится в
-  tag-driven workflow `release.yml`.
+- Debug-сборка (`48987554694`) и Release-сборка (`v0.1.0-air`) успешно
+  собираются, но ни одна не устанавливалась на устройство.
